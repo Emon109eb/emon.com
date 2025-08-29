@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TikTok Like & View</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; background: #f7f7f7; }
+    .btn { padding: 10px 20px; margin: 10px; background: #ff4d6d; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    .btn:hover { background: #e6004c; }
+    .box { background: white; padding: 20px; margin: 20px; border-radius: 10px; box-shadow: 0 0 10px #ccc; }
+  </style>
+</head>
+<body>
+
+  <h2>🎯 TikTok Views & Likes Earn</h2>
+
+  <!-- Ad Visit Button -->
+  <div class="box">
+    <p>বাটনে ক্লিক করলে পয়েন্ট বাড়বে</p>
+    <button class="btn" onclick="visitAd()">👉 Get App</button>
+    <p>আপনার পয়েন্ট: <span id="points">0</span></p>
+  </div>
+
+  <!-- Order Section -->
+  <div class="box">
+    <h3>অর্ডার দিন</h3>
+    <input type="text" id="videoLink" placeholder="ভিডিও লিংক দিন" style="width:80%;padding:8px;"><br><br>
+    <input type="number" id="quantity" placeholder="কত বারবে?" style="width:80%;padding:8px;"><br><br>
+    <select id="service" style="width:80%;padding:8px;">
+      <option value="view">ভিউ</option>
+      <option value="like">লাইক</option>
+    </select><br><br>
+    <button class="btn" onclick="placeOrder()">✅ অর্ডার করুন</button>
+  </div>
+
+  <script>
+    let points = 0;
+    let visits = 0;
+
+    // Visit Ad
+    function visitAd() {
+      visits++;
+      window.open("https://www.profitableratecpm.com/vyfbvst496?key=a0dd3caf69a70c3e2f8a13b9bfd737fd", "_blank");
+      if (visits % 100 === 0) {
+        points += 100;
+      }
+      document.getElementById("points").innerText = points;
+    }
+
+    // Place Order
+    function placeOrder() {
+      const videoLink = document.getElementById("videoLink").value;
+      const quantity = document.getElementById("quantity").value;
+      const service = document.getElementById("service").value;
+
+      let cost = 0;
+      if(service === "view") cost = (quantity/10) * 10; // ১০ ভিউ = ১০ পয়েন্ট
+      if(service === "like") cost = (quantity/10) * 30; // ১০ লাইক = ৩০ পয়েন্ট
+
+      if(points < cost){
+        alert("❌ আপনার পর্যাপ্ত পয়েন্ট নেই!");
+        return;
+      }
+
+      points -= cost;
+      document.getElementById("points").innerText = points;
+
+      // Send Order to Telegram Bot
+      const message = `📢 নতুন অর্ডার:\n\nভিডিও: ${videoLink}\nপরিমাণ: ${quantity}\nসার্ভিস: ${service}\nকস্ট: ${cost} পয়েন্ট`;
+      const botToken = "7936902023:AAH1Wc1lC-8Bt1DlfwMSWQmKiYzI1KmKiXw";
+      const chatId = "8180432913";
+      const url = `https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(message)}`;
+
+      fetch(url)
+        .then(response => alert("✅ অর্ডার সফলভাবে পাঠানো হয়েছে!"))
+        .catch(error => alert("❌ সমস্যা হয়েছে, আবার চেষ্টা করুন।"));
+    }
+  </script>
+</body>
+</html>
